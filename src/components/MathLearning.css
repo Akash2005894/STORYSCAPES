@@ -1,0 +1,160 @@
+.math-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.math-title {
+    font-size: 3rem;
+    color: #d97706;
+    /* Amber-600 */
+    text-shadow: 2px 2px 0px #fcd34d;
+    margin-bottom: 2rem;
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    background: #fffbeb;
+    padding: 1rem;
+    border-radius: 50px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-area {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    border-radius: 20px;
+    border: 4px solid #fbbf24;
+}
+
+.items-display {
+    font-size: 4rem;
+    margin: 2rem 0;
+}
+
+.bounce-item {
+    display: inline-block;
+    animation: bounce 1s infinite alternate;
+    margin: 0 5px;
+}
+
+.addition-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.group {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    background: #f3f4f6;
+    padding: 1rem;
+    border-radius: 12px;
+    position: relative;
+}
+
+.number-label {
+    position: absolute;
+    bottom: -25px;
+    font-size: 1rem;
+    color: #6b7280;
+}
+
+.plus {
+    font-weight: bold;
+    color: #3b82f6;
+}
+
+.options-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.option-btn {
+    font-size: 2.5rem;
+    width: 100px;
+    height: 100px;
+    border: none;
+    background: #60a5fa;
+    /* Blue-400 */
+    color: white;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 0 #2563eb;
+}
+
+.option-btn:hover {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #2563eb;
+    background: #3b82f6;
+}
+
+.option-btn:active {
+    transform: translateY(6px);
+}
+
+.celebrate {
+    /* Animation removed as per user request */
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-10px);
+    }
+}
+
+.visual-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 150px;
+    margin-bottom: 0.5rem;
+}
+
+.number-label.large {
+    font-size: 2rem;
+    color: #4b5563;
+    position: static;
+}
+
+.question-mark {
+    font-size: 3rem;
+    color: #9333ea;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}

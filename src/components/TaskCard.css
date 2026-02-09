@@ -1,0 +1,72 @@
+.task-card {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transform: translateY(0);
+  position: relative;
+  overflow: hidden;
+}
+
+.task-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+}
+
+.task-card.completed {
+  background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
+  border: 3px solid #34d399;
+}
+
+.task-icon {
+  font-size: 4rem;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.task-title {
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.task-description {
+  color: #6b7280;
+  font-size: 1rem;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.completion-badge {
+  position: absolute;
+  top:  10px;
+  right:  10px;
+  background:  #10b981;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+  animation: celebrate 0.5s ease-in-out;
+}
+
+.checkmark {
+  font-size: 1.2rem;
+  margin-right: 0.3rem;
+}
+
+@media (max-width: 768px) {
+  .task-card {
+    padding: 1.5rem;
+  }
+  
+  .task-icon {
+    font-size: 3rem;
+  }
+  
+  .task-title {
+    font-size: 1.3rem;
+  }
+}

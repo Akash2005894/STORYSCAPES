@@ -1,0 +1,48 @@
+.progress-tracker {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.progress-bar {
+  background: rgba(255, 255, 255, 0.3);
+  height: 30px;
+  border-radius:  15px;
+  overflow:  hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  transition: width 0.5s ease;
+}
+
+.progress-emoji {
+  font-size: 1.2rem;
+  animation: bounce 1s infinite;
+}
+
+@media (max-width: 768px) {
+  .progress-info {
+    font-size: 1rem;
+  }
+  
+  .progress-bar {
+    height: 25px;
+  }
+}
