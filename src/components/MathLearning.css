@@ -111,7 +111,22 @@
 }
 
 .celebrate {
-    /* Animation removed as per user request */
+    animation: celebrate 0.5s ease-in-out;
+    background-color: #ecfccb !important;
+    /* Lime-100 */
+    transition: background-color 0.5s;
+}
+
+@keyframes celebrate {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.05);
+    }
 }
 
 @keyframes bounce {
