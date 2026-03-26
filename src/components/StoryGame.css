@@ -1,0 +1,223 @@
+.story-game-container,
+.story-reader-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    color: #e2e8f0;
+}
+
+.story-game-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.story-game-header h2 {
+    background: linear-gradient(135deg, #c084fc, #60a5fa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: 800;
+    filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.4));
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    color: #94a3b8;
+}
+
+.stories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.story-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+    text-align: center;
+    border: 1px solid rgba(167, 139, 250, 0.15);
+}
+
+.story-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(167, 139, 250, 0.25);
+    border-color: rgba(167, 139, 250, 0.5);
+}
+
+.story-icon {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.4));
+}
+
+.story-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 5px;
+    color: #f1f5f9;
+    font-weight: 600;
+}
+
+.read-link {
+    color: #a78bfa;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Reader View */
+.back-btn {
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    color: #a78bfa;
+    font-weight: bold;
+    cursor: pointer;
+    margin-bottom: 15px;
+    font-size: 1rem;
+    padding: 7px 14px;
+    border-radius: 50px;
+    backdrop-filter: blur(8px);
+}
+
+.back-btn:hover {
+    background: rgba(167, 139, 250, 0.2);
+    color: #fff;
+    border-color: rgba(167, 139, 250, 0.5);
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.3);
+}
+
+.story-content-card {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    line-height: 1.8;
+}
+
+.story-title-display {
+    font-size: 2rem;
+    color: #f1f5f9;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(167, 139, 250, 0.3);
+}
+
+.genre-tag {
+    display: table;
+    margin: 0 auto 30px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.genre-tag.fantasy {
+    background: rgba(254, 252, 191, 0.15);
+    color: #fcd34d;
+    border: 1px solid rgba(252, 211, 77, 0.3);
+    box-shadow: 0 0 10px rgba(252, 211, 77, 0.2);
+}
+
+.genre-tag.sci-fi {
+    background: rgba(190, 227, 248, 0.1);
+    color: #60a5fa;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    box-shadow: 0 0 10px rgba(96, 165, 250, 0.2);
+}
+
+.genre-tag.adventure {
+    background: rgba(167, 243, 208, 0.1);
+    color: #34d399;
+    border: 1px solid rgba(52, 211, 153, 0.3);
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.2);
+}
+
+.genre-tag.mystery {
+    background: rgba(233, 216, 253, 0.1);
+    color: #c084fc;
+    border: 1px solid rgba(192, 132, 252, 0.3);
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.2);
+}
+
+.story-body {
+    font-size: 1.05rem;
+    color: #94a3b8;
+}
+
+.story-body p {
+    margin-bottom: 1.5em;
+}
+
+.finish-btn {
+    display: block;
+    margin: 40px auto 0;
+    padding: 12px 30px;
+    background: linear-gradient(135deg, #059669, #10b981);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+    font-weight: 600;
+}
+
+.finish-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 25px rgba(16, 185, 129, 0.6);
+}
+
+.celebration-area {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.confetti {
+    font-size: 2rem;
+    animation: celebrate 1s infinite;
+}
+
+.delete-story-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    z-index: 2;
+    backdrop-filter: blur(5px);
+}
+
+.delete-story-btn:hover {
+    background: rgba(239, 68, 68, 0.2);
+    border-color: rgba(239, 68, 68, 0.5);
+    color: #f87171;
+    transform: scale(1.1);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.3);
+}

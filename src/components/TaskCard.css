@@ -1,59 +1,89 @@
+/* Glassmorphism task card */
 .task-card {
-  background: white;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 139, 250, 0.2);
   border-radius: 20px;
-  padding: 2rem;
+  padding: 1.5rem;
   cursor: pointer;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transform: translateY(0);
   position: relative;
   overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+/* Sheen overlay */
+.task-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.task-card:hover::before {
+  left: 160%;
 }
 
 .task-card:hover {
   transform: translateY(-10px);
-  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+  border-color: rgba(167, 139, 250, 0.5);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5),
+    0 0 30px rgba(167, 139, 250, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
 
 .task-card.completed {
-  background: linear-gradient(135deg, #d4fc79 0%, #96e6a1 100%);
-  border: 3px solid #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.5);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 25px rgba(52, 211, 153, 0.2);
 }
 
 .task-icon {
   font-size: 4rem;
   text-align: center;
   margin-bottom: 1rem;
+  filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.4));
 }
 
 .task-title {
-  font-size: 1.5rem;
-  color: #1f2937;
+  font-size: 1.4rem;
+  color: #f1f5f9;
   margin-bottom: 0.5rem;
   text-align: center;
+  font-weight: 700;
 }
 
 .task-description {
-  color: #6b7280;
-  font-size: 1rem;
+  color: #94a3b8;
+  font-size: 0.95rem;
   text-align: center;
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 .completion-badge {
   position: absolute;
-  top:  10px;
-  right:  10px;
-  background:  #10b981;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #059669, #10b981);
   color: white;
-  padding: 0.5rem 1rem;
+  padding: 0.4rem 0.9rem;
   border-radius: 20px;
   font-weight: bold;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   animation: celebrate 0.5s ease-in-out;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.5);
 }
 
 .checkmark {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   margin-right: 0.3rem;
 }
 
@@ -61,12 +91,12 @@
   .task-card {
     padding: 1.5rem;
   }
-  
+
   .task-icon {
     font-size: 3rem;
   }
-  
+
   .task-title {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
 }

@@ -3,7 +3,7 @@ import SimpleMessage from './SimpleMessage';
 import HelpSection from './HelpSection';
 
 // TOPIC: Function Component & State Management (Hooks)
-function StoryCreator() {
+function StoryCreator({ onSave }) {
     // TOPIC: Hooks (useState)
     const [formData, setFormData] = useState({
         title: '',
@@ -28,6 +28,11 @@ function StoryCreator() {
 
         // Simulate saving data
         console.log('Story Submitted:', formData);
+
+        // Call the onSave prop if provided
+        if (onSave) {
+            onSave(formData);
+        }
 
         // Show success message
         setSubmissionStatus('success');

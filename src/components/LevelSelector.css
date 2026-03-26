@@ -1,0 +1,123 @@
+.level-selector-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
+}
+
+.level-selector-header {
+    margin-bottom: 3rem;
+}
+
+.level-selector-header .game-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.level-selector-header .game-title {
+    font-size: 2.5rem;
+    color: #f1f5f9;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+.level-selector-header .game-subtitle {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+}
+
+.levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 1rem;
+}
+
+.level-card {
+    background: white;
+    border: none;
+    border-radius: 24px;
+    padding: 2rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid transparent;
+}
+
+.level-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    border-color: var(--level-color);
+}
+
+.level-icon-wrapper {
+    width: 80px;
+    height: 80px;
+    background: var(--level-color);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.level-card:hover .level-icon-wrapper {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.level-icon {
+    font-size: 2.5rem;
+}
+
+.level-info {
+    flex-grow: 1;
+}
+
+.level-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a202c;
+    /* Keeping this dark as it's inside a light card */
+    margin-bottom: 0.75rem;
+}
+
+.level-description {
+    font-size: 1rem;
+    color: #475569;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+}
+
+.level-action {
+    font-weight: 600;
+    color: var(--level-color);
+    font-size: 1.1rem;
+}
+
+/* Glassmorphism effect */
+.glass {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 640px) {
+    .level-selector-container {
+        padding: 1rem;
+    }
+
+    .level-selector-header .game-title {
+        font-size: 2rem;
+    }
+
+    .levels-grid {
+        grid-template-columns: 1fr;
+    }
+}

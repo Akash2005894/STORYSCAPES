@@ -7,42 +7,45 @@
 .progress-info {
   display: flex;
   justify-content: space-between;
-  margin-bottom: 1rem;
-  color: white;
-  font-size: 1.2rem;
-  font-weight: bold;
+  margin-bottom: 0.8rem;
+  color: #e2e8f0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(167, 139, 250, 0.3);
 }
 
 .progress-bar {
-  background: rgba(255, 255, 255, 0.3);
-  height: 30px;
-  border-radius:  15px;
-  overflow:  hidden;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+  height: 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), inset 0 1px 3px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
-  border-radius: 15px;
+  background: linear-gradient(90deg, #059669 0%, #10b981 50%, #34d399 100%);
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   padding-right: 10px;
-  transition: width 0.5s ease;
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
 }
 
 .progress-emoji {
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   animation: bounce 1s infinite;
 }
 
 @media (max-width: 768px) {
   .progress-info {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
-  
+
   .progress-bar {
-    height: 25px;
+    height: 22px;
   }
 }

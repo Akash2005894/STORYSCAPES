@@ -1,9 +1,13 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useNavigate } from 'react-router-dom';
+import LevelSelector from './LevelSelector';
 import './MathLearning.css';
 import SimpleMessage from './SimpleMessage';
 
 // Math Game with Levels and Fruit Themes
 function MathLearning() {
+    const navigate = useNavigate();
+    const [difficulty, setDifficulty] = useState(null);
     const [level, setLevel] = useState(1);
     const [score, setScore] = useState(0);
     const [message, setMessage] = useState(null);
@@ -23,6 +27,11 @@ function MathLearning() {
         let type = levels[currentLevel]?.type || 'add';
         const fruit = levels[currentLevel]?.fruit || '🍎';
 
+        // Map global difficulty to number ranges
+        let range = 5;
+        if (difficulty === 'medium') range = 10;
+        if (difficulty === 'high') range = 20;
+
         // For level 5, randomize operation
         if (currentLevel >= 5) {
             const types = ['add', 'sub', 'mul', 'div'];
@@ -33,34 +42,35 @@ function MathLearning() {
 
         switch (type) {
             case 'add':
-                num1 = Math.floor(Math.random() * 5) + 1;
-                num2 = Math.floor(Math.random() * 5) + 1;
+                num1 = Math.floor(Math.random() * range) + 1;
+                num2 = Math.floor(Math.random() * range) + 1;
                 answer = num1 + num2;
                 operator = '+';
                 break;
             case 'sub':
-                num1 = Math.floor(Math.random() * 9) + 2; // 2 to 10
-                num2 = Math.floor(Math.random() * (num1 - 1)) + 1; // Ensure positive result
+                num1 = Math.floor(Math.random() * (range * 2)) + 2;
+                num2 = Math.floor(Math.random() * (num1 - 1)) + 1;
                 answer = num1 - num2;
                 operator = '-';
                 break;
             case 'mul':
-                num1 = Math.floor(Math.random() * 4) + 1; // 1 to 4
-                num2 = Math.floor(Math.random() * 4) + 1;
+                const mulRange = difficulty === 'low' ? 4 : (difficulty === 'medium' ? 6 : 10);
+                num1 = Math.floor(Math.random() * mulRange) + 1;
+                num2 = Math.floor(Math.random() * mulRange) + 1;
                 answer = num1 * num2;
                 operator = '×';
                 break;
             case 'div':
-                num2 = Math.floor(Math.random() * 3) + 1; // 1 to 3
-                answer = Math.floor(Math.random() * 3) + 1; // Answer 1 to 3
-                num1 = num2 * answer; // Ensure clean division
+                const divRange = difficulty === 'low' ? 3 : (difficulty === 'medium' ? 5 : 8);
+                num2 = Math.floor(Math.random() * divRange) + 1;
+                answer = Math.floor(Math.random() * divRange) + 1;
+                num1 = num2 * answer;
                 operator = '÷';
                 break;
             default:
                 num1 = 1; num2 = 1; answer = 2; operator = '+';
         }
 
-        // Prepare visual items (Limit to reasonable display count e.g. 20)
         const items1 = Array(Math.min(num1, 20)).fill(fruit);
         const items2 = Array(Math.min(num2, 20)).fill(fruit);
 
@@ -73,25 +83,21 @@ function MathLearning() {
             items1,
             items2
         };
-    }, [levels]);
+    }, [levels, difficulty]);
 
-    // Generate question based on current level
     useEffect(() => {
-        if (!question) {
+        if (difficulty && !question) {
             setQuestion(generateQuestion(level));
         }
-    }, [level, question, generateQuestion]);
-
+    }, [difficulty, level, question, generateQuestion]);
 
     const handleOptionClick = (selectedAnswer) => {
         if (selectedAnswer === question.answer) {
-            // Correct!
             const newScore = score + 10;
             setScore(newScore);
             setMessage({ text: "Super! Correct! 🌟", type: "success" });
             setShowConfetti(true);
 
-            // Check for level up
             if (level < 5 && newScore >= levels[level].nextScore) {
                 setTimeout(() => {
                     setLevel(level + 1);
@@ -99,26 +105,28 @@ function MathLearning() {
                 }, 1000);
             }
 
-            // Next question after delay
             setTimeout(() => {
                 setMessage(null);
                 setShowConfetti(false);
                 setQuestion(generateQuestion(level < 5 && newScore >= levels[level].nextScore ? level + 1 : level));
             }, 2000);
         } else {
-            // Incorrect
             setMessage({ text: "Oops! Try again! 💪", type: "error" });
         }
     };
 
-    // Generate options including the correct answer
     const options = React.useMemo(() => {
         if (!question) return [];
 
         const correct = question.answer;
         const opts = new Set([correct]);
 
-        while (opts.size < 3) {
+        // Options count based on difficulty
+        let optionsCount = 3;
+        if (difficulty === 'medium') optionsCount = 4;
+        if (difficulty === 'high') optionsCount = 6;
+
+        while (opts.size < optionsCount) {
             let randomOpt;
             if (correct < 5) {
                 randomOpt = Math.floor(Math.random() * 10);
@@ -130,16 +138,36 @@ function MathLearning() {
             }
         }
         return Array.from(opts).sort(() => Math.random() - 0.5);
-    }, [question]);
+    }, [question, difficulty]);
+
+    if (!difficulty) {
+        return (
+            <div className="math-container fade-in">
+                <button className="back-button thin" onClick={() => navigate('/math')}>← Hub</button>
+                <LevelSelector
+                    onSelect={setDifficulty}
+                    gameTitle="Classic Math Game"
+                    gameIcon="🍎"
+                />
+            </div>
+        );
+    }
 
     if (!question) return <div>Loading...</div>;
 
     return (
         <div className={`math-container ${showConfetti ? 'celebrate' : ''}`}>
+            <button className="back-button thin" onClick={() => {
+                setDifficulty(null);
+                setScore(0);
+                setLevel(1);
+                setQuestion(null);
+            }}>← Levels</button>
             <h1 className="math-title">Math Fun! 🧮</h1>
 
             <div className="score-board">
                 <span>Score: {score}</span>
+                <span>Mode: {difficulty.charAt(0).toUpperCase() + difficulty.slice(1)}</span>
                 <span>Level {level}: {levels[level]?.name} {levels[level]?.fruit}</span>
             </div>
 
@@ -154,7 +182,6 @@ function MathLearning() {
 
                     <div className="addition-display">
                         <div className="group">
-                            {/* Visuals enabled for ALL operations */}
                             <div className="visual-items">
                                 {question.items1.map((item, i) => <span key={i} className="bounce-item">{item}</span>)}
                             </div>
@@ -175,12 +202,16 @@ function MathLearning() {
                     </div>
                 </div>
 
-                <div className="options-grid">
+                <div className="options-grid" style={{ gridTemplateColumns: options.length > 4 ? 'repeat(3, 1fr)' : 'repeat(2, 1fr)' }}>
                     {options.map((opt) => (
                         <button
                             key={opt}
                             className="option-btn"
                             onClick={() => handleOptionClick(opt)}
+                            style={{
+                                padding: '1rem',
+                                borderRadius: '16px'
+                            }}
                         >
                             {opt}
                         </button>
@@ -198,3 +229,4 @@ function MathLearning() {
 }
 
 export default MathLearning;
+
